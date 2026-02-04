@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Agents Directory | Top AI Tools with Free Tiers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+        }
+        .skill-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+        }
+        .dark .skill-tag {
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #3b82f6;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #3b82f6;
+        }
+        .dark body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .dark .bg-white {
+            background-color: #1e293b;
+        }
+        .dark .bg-gray-50 {
+            background-color: #0f172a;
+        }
+        .dark .bg-gray-100 {
+            background-color: #334155;
+        }
+        .dark .text-gray-900 {
+            color: #f1f5f9;
+        }
+        .dark .text-gray-600 {
+            color: #94a3b8;
+        }
+        .dark .text-gray-500 {
+            color: #64748b;
+        }
+        .dark .border-gray-200 {
+            border-color: #334155;
+        }
+        .dark .border-gray-100 {
+            border-color: #1e293b;
+        }
+        .dark input {
+            background-color: #334155;
+            border-color: #475569;
+            color: #f1f5f9;
+        }
+        .dark input::placeholder {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased transition-colors duration-300">
+
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="fixed top-4 right-4 z-50 p-3 rounded-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-lg hover:scale-110 transition-all duration-300 group" aria-label="Toggle Dark Mode">
+        <i data-lucide="sun" class="w-5 h-5 text-amber-500 hidden dark:block"></i>
+        <i data-lucide="moon" class="w-5 h-5 text-indigo-600 block dark:hidden"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 opacity-70 transition-colors duration-300"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-slate-800 text-blue-700 dark:text-blue-400 text-sm font-medium mb-6 border border-blue-100 dark:border-slate-700 transition-colors duration-300">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Curated Collection of Free AI Tools • Updated 2026</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="gradient-text">Free AI Agents</span>
+                    <br>
+                    <span class="text-gray-900 dark:text-white transition-colors duration-300">Directory</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed transition-colors duration-300">
+                    Discover the best AI agents with free tiers. From coding assistants to research tools, 
+                    find the perfect AI companion for your workflow without spending a dime.
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="relative max-w-2xl mx-auto mb-8">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="h-5 w-5 text-gray-400"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search AI agents by name, skill, or use case..." 
+                        class="block w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-2xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-lg transition-all duration-300"
+                    >
+                </div>
+
+                <!-- Stats -->
+                <div class="flex justify-center gap-8 text-sm text-gray-600 dark:text-gray-400 transition-colors duration-300">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                        <span>100% Free Tiers</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4 text-blue-500"></i>
+                        <span>Verified Links</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-purple-500"></i>
+                        <span>Jan 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Section -->
+    <div class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-wrap items-center gap-2 justify-center" id="filterContainer">
+                <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="all">
+                    All Agents
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="coding">
+                    💻 Coding
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="writing">
+                    ✍️ Writing
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="research">
+                    🔬 Research
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="productivity">
+                    ⚡ Productivity
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="automation">
+                    🤖 Automation
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300" data-filter="design">
+                    🎨 Design
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Results Count -->
+        <div class="flex justify-between items-center mb-6">
+            <p class="text-gray-600 dark:text-gray-400 transition-colors duration-300" id="resultsCount">Showing all AI agents</p>
+            <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 transition-colors duration-300">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span>Click cards to visit official sites</span>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div id="agentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800 mb-4 transition-colors duration-300">
+                <i data-lucide="search-x" class="w-8 h-8 text-gray-400 dark:text-gray-500"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2 transition-colors duration-300">No agents found</h3>
+            <p class="text-gray-600 dark:text-gray-400 transition-colors duration-300">Try adjusting your search or filter criteria</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 mt-20 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center text-gray-600 dark:text-gray-400 transition-colors duration-300">
+                <p class="mb-2">Last updated: January 2026</p>
+                <p class="text-sm text-gray-500 dark:text-gray-500 transition-colors duration-300">
+                    Free tier availability subject to change. Please verify current offerings on official websites.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // AI Agents Data - Updated January 2026
+        const agents = [
+            {
+                id: 1,
+                name: "ChatGPT",
+                company: "OpenAI",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
+                category: "writing",
+                categories: ["writing", "coding", "productivity", "research"],
+                description: "GPT-5.2 Auto now available to all free users. The most versatile AI assistant with broad knowledge across domains. Limited access to advanced models and features.",
+                skills: ["Natural language processing", "Code generation", "Creative writing", "Analysis", "Web browsing"],
+                useCases: ["Drafting emails", "Brainstorming ideas", "Learning new concepts", "Basic coding help", "Content creation"],
+                unique: "GPT-5.2 Auto included free; largest ecosystem with custom GPTs",
+                freeTier: "GPT-5.2 Auto (10 msgs/5hrs), limited GPT-5.2 Instant",
+                link: "https://chat.openai.com",
+                color: "green"
+            },
+            {
+                id: 2,
+                name: "Claude",
+                company: "Anthropic",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_AI_logo.svg",
+                category: "coding",
+                categories: ["coding", "writing", "research"],
+                description: "Exceptional at complex reasoning and coding tasks. Known for high accuracy, large context windows (200K tokens), and thoughtful responses. Best for technical work.",
+                skills: ["Complex debugging", "Code review", "Long document analysis", "Technical writing", "Architecture planning"],
+                useCases: ["Large codebase analysis", "Debugging tricky issues", "Code refactoring", "Research synthesis", "Technical documentation"],
+                unique: "Best-in-class for coding accuracy and large context handling",
+                freeTier: "Claude 3.5 Sonnet, limited daily messages",
+                link: "https://claude.ai",
+                color: "orange"
+            },
+            {
+                id: 3,
+                name: "Gemini",
+                company: "Google",
+                logo: "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg",
+                category: "research",
+                categories: ["research", "coding", "productivity", "writing"],
+                description: "Google's AI with real-time web access and massive context windows. Deep integration with Google Workspace and excellent multimodal capabilities.",
+                skills: ["Real-time web search", "Google Workspace integration", "Multimodal analysis", "Large context processing", "Research synthesis"],
+                useCases: ["Current event research", "Google Docs/Sheets assistance", "Image analysis", "Academic research", "Data analysis"],
+                unique: "2M token context window and native Google ecosystem integration",
+                freeTier: "Gemini 1.5 Flash and Pro (limited)",
+                link: "https://gemini.google.com",
+                color: "blue"
+            },
+            {
+                id: 4,
+                name: "GitHub Copilot",
+                company: "GitHub",
+                logo: "https://github.githubassets.com/images/modules/site/copilot/copilot-logo.svg",
+                category: "coding",
+                categories: ["coding"],
+                description: "The industry standard AI coding assistant. Provides real-time code suggestions directly in your IDE with context-aware completions.",
+                skills: ["Real-time code completion", "Multi-language support", "IDE integration", "Code explanation", "Test generation"],
+                useCases: ["Daily coding workflow", "Learning new languages", "Boilerplate reduction", "Documentation", "Code review"],
+                unique: "Deep integration with VS Code and JetBrains IDEs",
+                freeTier: "2,000 completions/month for individuals",
+                link: "https://github.com/features/copilot",
+                color: "purple"
+            },
+            {
+                id: 5,
+                name: "Cursor",
+                company: "Cursor Inc",
+                logo: "https://cursor.sh/brand.svg",
+                category: "coding",
+                categories: ["coding"],
+                description: "AI-first code editor built on VS Code. Features 'Composer' for multi-file editing and 'Tab' for intelligent code refactoring.",
+                skills: ["Multi-file editing", "Codebase-wide refactoring", "Terminal integration", "Natural language coding", "Bug fixing"],
+                useCases: ["Full-stack development", "Large project refactoring", "Rapid prototyping", "Learning codebases", "Architecture changes"],
+                unique: "Predicts your next edit, not just next word",
+                freeTier: "Unlimited slow requests, 50 fast requests/month",
+                link: "https://cursor.com",
+                color: "indigo"
+            },
+            {
+                id: 6,
+                name: "AgentGPT",
+                company: "Reworkd",
+                logo: "https://agentgpt.reworkd.ai/logo.svg",
+                category: "automation",
+                categories: ["automation", "research", "productivity"],
+                description: "Autonomous AI agent that can execute multi-step tasks independently. Give it a goal and watch it plan, research, and execute.",
+                skills: ["Autonomous task execution", "Web browsing", "Multi-step planning", "Research automation", "Goal-oriented actions"],
+                useCases: ["Market research", "Content planning", "Travel planning", "Data collection", "Workflow automation"],
+                unique: "Truly autonomous agent that runs without constant supervision",
+                freeTier: "Limited daily runs, local hosting available",
+                link: "https://agentgpt.reworkd.ai",
+                color: "red"
+            },
+            {
+                id: 7,
+                name: "AutoGPT",
+                company: "Open Source",
+                logo: "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/master/autogpt/assets/AutoGPT_logo.svg",
+                category: "automation",
+                categories: ["automation", "coding"],
+                description: "Open-source autonomous AI agent framework. Self-hosted solution for building agents with memory, web access, and tool integration.",
+                skills: ["Self-hosted deployment", "Memory management", "API integration", "Tool use", "Autonomous loops"],
+                useCases: ["Custom automation workflows", "Data processing pipelines", "Research agents", "DevOps automation", "Personal assistants"],
+                unique: "Fully open-source and self-hosted for complete privacy",
+                freeTier: "100% free (requires technical setup)",
+                link: "https://github.com/Significant-Gravitas/AutoGPT",
+                color: "gray"
+            },
+            {
+                id: 8,
+                name: "FlowiseAI",
+                company: "Flowise",
+                logo: "https://flowiseai.com/_next/static/media/flowise_logo_dark.svg",
+                category: "automation",
+                categories: ["automation", "productivity"],
+                description: "Drag-and-drop interface for building AI agents and workflows using LangChain. No-code solution for creating complex AI applications.",
+                skills: ["Visual workflow builder", "LangChain integration", "API connections", "Chatbot creation", "Process automation"],
+                useCases: ["Customer support bots", "Data processing workflows", "Document analysis pipelines", "AI app prototyping", "Integration workflows"],
+                unique: "No-code visual builder for LangChain agents",
+                freeTier: "Self-hosted version completely free",
+                link: "https://flowiseai.com",
+                color: "cyan"
+            },
+            {
+                id: 9,
+                name: "Perplexity",
+                company: "Perplexity AI",
+                logo: "https://www.perplexity.ai/favicon.svg",
+                category: "research",
+                categories: ["research", "writing"],
+                description: "AI-powered search engine that provides cited answers. Combines conversational AI with real-time web search and source verification.",
+                skills: ["Real-time search", "Source citation", "Answer synthesis", "Academic research", "Current events"],
+                useCases: ["Research papers", "Fact checking", "Learning new topics", "News analysis", "Academic writing"],
+                unique: "Provides verifiable sources for every answer",
+                freeTier: "Unlimited searches with standard model",
+                link: "https://www.perplexity.ai",
+                color: "teal"
+            },
+            {
+                id: 10,
+                name: "scienceOS",
+                company: "scienceOS",
+                category: "research",
+                categories: ["research"],
+                logo: "https://www.scienceos.ai/favicon.ico",
+                description: "AI research agent designed specifically for scientists. Chat with 230M+ papers, create tables, and analyze PDFs.",
+                skills: ["Scientific literature search", "PDF analysis", "Citation networks", "Data extraction", "Research synthesis"],
+                useCases: ["Literature reviews", "Paper analysis", "Research planning", "Citation management", "Academic writing"],
+                unique: "Purpose-built for scientific research with paper library management",
+                freeTier: "Small model, unlimited chats, 4 queries/chat",
+                link: "https://www.scienceos.ai",
+                color: "emerald"
+            },
+            {
+                id: 11,
+                name: "Notion AI",
+                company: "Notion",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png",
+                category: "productivity",
+                categories: ["productivity", "writing"],
+                description: "Integrated AI assistant within Notion workspace. Helps with writing, summarizing, and organizing notes and documents.",
+                skills: ["Document summarization", "Writing assistance", "Note organization", "Translation", "Idea generation"],
+                useCases: ["Meeting notes", "Documentation", "Project planning", "Content drafting", "Knowledge management"],
+                unique: "Seamlessly integrated into Notion workspace",
+                freeTier: "Limited AI responses for free workspaces",
+                link: "https://www.notion.so/product/ai",
+                color: "gray"
+            },
+            {
+                id: 12,
+                name: "Gamma",
+                company: "Gamma",
+                category: "design",
+                categories: ["design", "productivity"],
+                logo: "https://gamma.app/favicon.ico",
+                description: "AI-powered presentation and document creator. Generates beautiful, interactive presentations from simple text prompts.",
+                skills: ["Presentation design", "Document layout", "Visual storytelling", "Template generation", "Interactive content"],
+                useCases: ["Pitch decks", "Educational content", "Reports", "Portfolios", "Team presentations"],
+                unique: "Creates interactive, web-based presentations instantly",
+                freeTier: "400 AI credits on signup",
+                link: "https://gamma.app",
+                color: "pink"
+            },
+            {
+                id: 13,
+                name: "Canva AI",
+                company: "Canva",
+                logo: "https://www.canva.com/favicon.ico",
+                category: "design",
+                categories: ["design", "writing"],
+                description: "Suite of AI design tools including Magic Write, Text to Image, and Magic Design. Makes professional design accessible to everyone.",
+                skills: ["Text to image", "Magic Write", "Design generation", "Background removal", "Resize magic"],
+                useCases: ["Social media graphics", "Marketing materials", "Presentations", "Document design", "Brand assets"],
+                unique: "Comprehensive design platform with integrated AI tools",
+                freeTier: "Limited monthly AI uses",
+                link: "https://www.canva.com/ai-design/",
+                color: "blue"
+            },
+            {
+                id: 14,
+                name: "Hugging Face",
+                company: "Hugging Face",
+                logo: "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
+                category: "coding",
+                categories: ["coding", "research", "automation"],
+                description: "Open-source AI model repository with inference APIs and Spaces. Access thousands of free AI models for any task.",
+                skills: ["Model inference", "Dataset access", "Spaces hosting", "Transformers library", "Community models"],
+                useCases: ["Model experimentation", "AI app deployment", "Research", "Fine-tuning", "Prototyping"],
+                unique: "Largest open-source AI model community",
+                freeTier: "Generous free tier for inference and hosting",
+                link: "https://huggingface.co",
+                color: "yellow"
+            },
+            {
+                id: 15,
+                name: "Tabnine",
+                company: "Tabnine",
+                logo: "https://www.tabnine.com/favicon.ico",
+                category: "coding",
+                categories: ["coding"],
+                description: "AI code completion that learns your coding style. Privacy-focused with local model options and team collaboration features.",
+                skills: ["Personalized completions", "Privacy protection", "IDE integration", "Team learning", "Code suggestions"],
+                useCases: ["Daily coding", "Team projects", "Privacy-sensitive code", "Learning patterns", "Productivity boost"],
+                unique: "Learns and adapts to your personal coding style",
+                freeTier: "Basic autocomplete forever",
+                link: "https://www.tabnine.com",
+                color: "purple"
+            },
+            {
+                id: 16,
+                name: "Codeium",
+                company: "Codeium",
+                logo: "https://codeium.com/favicon.ico",
+                category: "coding",
+                categories: ["coding"],
+                description: "Free AI coding assistant with unlimited autocomplete. Supports 70+ languages and IDEs with fast, accurate suggestions.",
+                skills: ["Unlimited autocomplete", "70+ languages", "IDE integration", "Code explanation", "Documentation generation"],
+                useCases: ["Daily development", "Learning new languages", "Code maintenance", "Documentation", "Refactoring"],
+                unique: "Truly unlimited free autocomplete for individuals",
+                freeTier: "Unlimited single-line completions",
+                link: "https://codeium.com",
+                color: "green"
+            },
+            {
+                id: 17,
+                name: "Replit Ghostwriter",
+                company: "Replit",
+                logo: "https://replit.com/public/images/favicon.ico",
+                category: "coding",
+                categories: ["coding", "productivity"],
+                description: "Browser-based AI coding assistant with real-time collaboration. No setup required, code directly in the browser.",
+                skills: ["Browser-based IDE", "Real-time collaboration", "Code generation", "Auto-debugging", "Hosting included"],
+                useCases: ["Learning to code", "Quick prototyping", "Teaching", "Interview prep", "Small projects"],
+                unique: "Complete development environment in browser, no installation needed",
+                freeTier: "Limited AI features on free plan",
+                link: "https://replit.com",
+                color: "orange"
+            },
+            {
+                id: 18,
+                name: "Amazon CodeWhisperer",
+                company: "AWS",
+                logo: "https://aws.amazon.com/favicon.ico",
+                category: "coding",
+                categories: ["coding"],
+                description: "AI coding assistant optimized for AWS services. Includes security scanning and reference tracking for open-source code.",
+                skills: ["AWS integration", "Security scanning", "Code suggestions", "Reference tracking", "Multi-IDE support"],
+                useCases: ["AWS development", "Cloud applications", "Security-focused coding", "Enterprise projects", "Infrastructure code"],
+                unique: "Built-in security vulnerability detection",
+                freeTier: "Unlimited for individual developers",
+                link: "https://aws.amazon.com/codewhisperer/",
+                color: "orange"
+            },
+            {
+                id: 19,
+                name: "Vellum AI",
+                company: "Vellum",
+                logo: "https://www.vellum.ai/favicon.ico",
+                category: "automation",
+                categories: ["automation", "productivity"],
+                description: "Prompt-based agent creation platform. Build reliable AI agents by simply describing tasks—no code required. Visual builder + SDK options.",
+                skills: ["Prompt-to-agent", "Visual builder", "TypeScript/Python SDK", "AI Apps sharing", "Cloud/VPC deploy"],
+                useCases: ["Operational automation", "Customer support", "Data processing", "Content generation", "Workflow optimization"],
+                unique: "Fastest setup: describe what you need in plain English",
+                freeTier: "Free tier available; paid from $25/mo",
+                link: "https://www.vellum.ai",
+                color: "indigo"
+            },
+            {
+                id: 20,
+                name: "Zapier Central",
+                company: "Zapier",
+                logo: "https://zapier.com/favicon.ico",
+                category: "automation",
+                categories: ["automation", "productivity"],
+                description: "Teach AI bots to use Zapier's 6,000+ integrations using natural language. Add reasoning to existing Zapier automations.",
+                skills: ["6,000+ integrations", "Natural language setup", "Live data access", "Multi-step automation", "App connectivity"],
+                useCases: ["CRM automation", "Spreadsheet workflows", "Email processing", "Data synchronization", "Task automation"],
+                unique: "Largest app ecosystem with natural language bot training",
+                freeTier: "Free tier available; paid from $19.99/mo",
+                link: "https://zapier.com/central",
+                color: "orange"
+            },
+            {
+                id: 21,
+                name: "Lindy",
+                company: "Lindy",
+                logo: "https://www.lindy.ai/favicon.ico",
+                category: "automation",
+                categories: ["automation", "productivity"],
+                description: "AI employee platform with pre-built personas (Executive Assistant, Recruiter, etc.). Ready-to-work agents for standard business tasks.",
+                skills: ["Pre-built personas", "Long-running tasks", "Calendar management", "Email handling", "Autonomous execution"],
+                useCases: ["Scheduling", "Recruiting", "Customer support", "Data entry", "Meeting prep"],
+                unique: "Ready-made AI employees with minimal setup time",
+                freeTier: "Free tier available; paid from $39/mo",
+                link: "https://www.lindy.ai",
+                color: "purple"
+            },
+            {
+                id: 22,
+                name: "Continue.dev",
+                company: "Continue",
+                logo: "https://continue.dev/favicon.ico",
+                category: "coding",
+                categories: ["coding"],
+                description: "Open-source AI code assistant with custom blocks and hub. Create and share domain-specific assistants for your team.",
+                skills: ["Custom AI assistants", "IDE extension", "Local/remote models", "Community blocks", "Open source"],
+                useCases: ["Team coding standards", "Internal library help", "Custom workflows", "Code review", "Documentation"],
+                unique: "Build and share custom assistants tailored to your codebase",
+                freeTier: "100% free and open source",
+                link: "https://continue.dev",
+                color: "blue"
+            },
+            {
+                id: 23,
+                name: "LangChain",
+                company: "LangChain",
+                logo: "https://langchain.com/favicon.ico",
+                category: "coding",
+                categories: ["coding", "automation"],
+                description: "Industry-standard framework for building AI applications. Orchestration tools with LangSmith observability for production apps.",
+                skills: ["Agent orchestration", "LLM chaining", "Production debugging", "Python/JS support", "Community templates"],
+                useCases: ["Complex AI apps", "Multi-agent systems", "Production pipelines", "Research tools", "Enterprise solutions"],
+                unique: "The standard framework for production AI engineering",
+                freeTier: "Free tier available; paid from $39/seat/mo",
+                link: "https://www.langchain.com",
+                color: "green"
+            },
+            {
+                id: 24,
+                name: "Dust",
+                company: "Dust",
+                logo: "https://dust.tt/favicon.ico",
+                category: "research",
+                categories: ["research", "automation"],
+                description: "Connect LLMs to company knowledge bases (Notion, Slack, Drive). Build custom assistants for internal Q&A and research.",
+                skills: ["Knowledge base integration", "RAG quality", "Notion/Slack connectors", "Team assistants", "Document analysis"],
+                useCases: ["Internal knowledge management", "Company Q&A", "Document search", "Research synthesis", "Team onboarding"],
+                unique: "Best-in-class RAG for internal company knowledge",
+                freeTier: "14-day free trial; paid from $29/mo",
+                link: "https://dust.tt",
+                color: "yellow"
+            }
+        ];
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to 'light'
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            
+            // Save preference
+            if (html.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+            
+            // Re-render icons to ensure proper coloring
+            lucide.createIcons();
+        });
+
+        // State
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // DOM Elements
+        const grid = document.getElementById('agentsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const resultsCount = document.getElementById('resultsCount');
+        const emptyState = document.getElementById('emptyState');
+
+        // Render Functions
+        function getCategoryIcon(category) {
+            const icons = {
+                coding: 'code-2',
+                writing: 'pen-tool',
+                research: 'microscope',
+                productivity: 'zap',
+                automation: 'bot',
+                design: 'palette'
+            };
+            return icons[category] || 'sparkles';
+        }
+
+        function getCategoryColor(color) {
+            const colors = {
+                green: 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800',
+                blue: 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800',
+                purple: 'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-400 dark:border-purple-800',
+                orange: 'bg-orange-100 text-orange-700 border-orange-200 dark:bg-orange-900/30 dark:text-orange-400 dark:border-orange-800',
+                red: 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-800',
+                indigo: 'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-400 dark:border-indigo-800',
+                cyan: 'bg-cyan-100 text-cyan-700 border-cyan-200 dark:bg-cyan-900/30 dark:text-cyan-400 dark:border-cyan-800',
+                teal: 'bg-teal-100 text-teal-700 border-teal-200 dark:bg-teal-900/30 dark:text-teal-400 dark:border-teal-800',
+                emerald: 'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-400 dark:border-emerald-800',
+                pink: 'bg-pink-100 text-pink-700 border-pink-200 dark:bg-pink-900/30 dark:text-pink-400 dark:border-pink-800',
+                yellow: 'bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:border-yellow-800',
+                gray: 'bg-gray-100 text-gray-700 border-gray-200 dark:bg-slate-700 dark:text-slate-300 dark:border-slate-600'
+            };
+            return colors[color] || colors.gray;
+        }
+
+        function createAgentCard(agent) {
+            const primaryCategory = agent.categories[0];
+            const icon = getCategoryIcon(primaryCategory);
+            
+            return `
+                <article class="card-hover bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-700 overflow-hidden flex flex-col h-full animate-fade-in group cursor-pointer transition-colors duration-300" 
+                         onclick="window.open('${agent.link}', '_blank', 'noopener,noreferrer')">
+                    
+                    <!-- Header -->
+                    <div class="p-6 flex items-start justify-between border-b border-gray-100 dark:border-slate-700 transition-colors duration-300">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gray-50 dark:bg-slate-700 flex items-center justify-center border border-gray-200 dark:border-slate-600 overflow-hidden transition-colors duration-300">
+                                ${agent.logo ? 
+                                    `<img src="${agent.logo}" alt="${agent.name}" class="w-8 h-8 object-contain" onerror="this.parentElement.innerHTML='<i data-lucide=\\'${icon}\\' class=\\'w-6 h-6 text-gray-600 dark:text-gray-400\\'></i>'; lucide.createIcons();">` : 
+                                    `<i data-lucide="${icon}" class="w-6 h-6 text-gray-600 dark:text-gray-400"></i>`
+                                }
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">${agent.name}</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 transition-colors duration-300">${agent.company}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1 justify-end max-w-[120px]">
+                            ${agent.categories.slice(0, 2).map(cat => `
+                                <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium ${getCategoryColor(agent.color)} border transition-colors duration-300">
+                                    ${cat}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-6 flex-1 flex flex-col gap-4">
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed transition-colors duration-300">${agent.description}</p>
+                        
+                        <!-- Unique Value Prop -->
+                        <div class="bg-blue-50 dark:bg-slate-700/50 border border-blue-100 dark:border-slate-600 rounded-lg p-3 transition-colors duration-300">
+                            <p class="text-xs font-semibold text-blue-900 dark:text-blue-300 mb-1 transition-colors duration-300">✨ What makes it unique</p>
+                            <p class="text-xs text-blue-700 dark:text-blue-200 transition-colors duration-300">${agent.unique}</p>
+                        </div>
+
+                        <!-- Skills -->
+                        <div>
+                            <p class="text-xs font-semibold text-gray-900 dark:text-gray-200 mb-2 uppercase tracking-wider transition-colors duration-300">Core Skills</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${agent.skills.slice(0, 3).map(skill => `
+                                    <span class="skill-tag px-2 py-1 rounded-md text-xs font-medium transition-colors duration-300">${skill}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Use Cases -->
+                        <div>
+                            <p class="text-xs font-semibold text-gray-900 dark:text-gray-200 mb-2 uppercase tracking-wider transition-colors duration-300">Best For</p>
+                            <ul class="space-y-1">
+                                ${agent.useCases.slice(0, 2).map(useCase => `
+                                    <li class="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-2 transition-colors duration-300">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-500 flex-shrink-0"></i>
+                                        ${useCase}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-slate-700/50 border-t border-gray-100 dark:border-slate-700 flex items-center justify-between transition-colors duration-300">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="gift" class="w-4 h-4 text-green-600 dark:text-green-400"></i>
+                            <span class="text-xs font-medium text-gray-700 dark:text-gray-300 transition-colors duration-300">${agent.freeTier}</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:translate-x-1 transition-transform">
+                            Visit Site
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderAgents() {
+            let filtered = agents;
+
+            // Filter by category
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(agent => agent.categories.includes(currentFilter));
+            }
+
+            // Filter by search
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(agent => 
+                    agent.name.toLowerCase().includes(query) ||
+                    agent.description.toLowerCase().includes(query) ||
+                    agent.skills.some(s => s.toLowerCase().includes(query)) ||
+                    agent.useCases.some(u => u.toLowerCase().includes(query)) ||
+                    agent.categories.some(c => c.toLowerCase().includes(query))
+                );
+            }
+
+            // Update count
+            resultsCount.textContent = `Showing ${filtered.length} AI agent${filtered.length !== 1 ? 's' : ''}${currentFilter !== 'all' ? ` in ${currentFilter}` : ''}${searchQuery ? ` for "${searchQuery}"` : ''}`;
+
+            // Render
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(createAgentCard).join('');
+                lucide.createIcons();
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderAgents();
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update filter
+                currentFilter = btn.dataset.filter;
+                renderAgents();
+            });
+        });
+
+        // Initial render
+        renderAgents();
+    </script>
+</body>
+</html>
